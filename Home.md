@@ -65,3 +65,4 @@ The inverse is used for rewards. For example, if the pleasure intensity level mi
 
 ## Future Enhancements
 * Add a clicker noise as an option instead of or in addition to a vocal reward
+* Update the SoundCapture and associated logic - Add more sample points and choose the median volume level in order to avoid capturing infrequent but loud noises like a cough or a physically dropped object
