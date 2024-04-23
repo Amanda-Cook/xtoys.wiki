@@ -54,4 +54,14 @@ The inverse is used for rewards. For example, if the pleasure intensity level mi
     Calculate whether a reward should be administered - Choose a value from 0% to 100%, and if that value is less than the current likelihood, then it should be given.
 
     Calculate the reward intensity and duration
-5. Pleasure
+
+5. Pleasure. Perform all of the below. Continue to START after the reward duration determined in the previous step.
+
+    If either the Enable Vocal Reward is enabled OR (Vocal Reward is set to intermittent AND the prior step determined a reward should be administered) then speak the Vocal Reward text
+
+    If either the Enable Pleasure Reward is enabled OR (Pleasure Reward is set to intermittent AND the prior step determined a reward should be administered) then activate the user's toy.
+
+    If Frequency Decrease is enabled AND either reward type is set to intermittent then decrease the frequency percent of the rewards. Decrease to a value no less than the RewardFrequencyFloor 
+
+## Future Enhancements
+* Add a clicker noise as an option instead of or in addition to a vocal reward
