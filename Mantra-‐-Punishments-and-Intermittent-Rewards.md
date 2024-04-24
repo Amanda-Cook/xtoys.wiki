@@ -4,7 +4,7 @@ Some notes on the projects I've built.
 
 ***
 
-# ## Mantra - Punishments and Intermittent Rewards
+# Mantra - Punishments and Intermittent Rewards
 Originally inspired by [stapapap's Clicker Tease](https://xtoys.app/teases/-Mw5qWhq4RnMxJ4R3OHq)
 
 I liked the idea of progressive training, but wanted it to be based on something the user did in order to reinforce feedback. Mix of positive and negative rewards and punishments. The basic concept is to speak a mantra and receive a reward, failing to do so applies a punishment.
@@ -13,7 +13,7 @@ I wanted this to be fairly versatile, so I've included a lot of ways to turn on 
 
 This was also my first script, so it's probably not as straightforward as it could have been.
 
-## ### Design
+## Design
 * Two types of rewards for speaking a mantra, toy activation and a spoken phrase. Speaking the mantra also stops any punishments
 * Rewards can be configured to be only occasionally applied, slowly dropping from 100% to a floor
 * Two types of punishment for failing to speak a mantra within the expected time period, repeated shock administration and a spoken phrase
@@ -21,7 +21,7 @@ This was also my first script, so it's probably not as straightforward as it cou
 * Minimum and maximum durations and intensities can be individually set and can be randomly chosen AND also be affected by the user's volume
 * User volume is captured through the use of a rolling 1 second buffer
 
-## ### Design Details
+## Design Details
 
 * Controlled by the 'Main' job. There are no global triggers
 * Start Actions: Set internal variables. Begin 'Main' job, Begin 'SoundLevelCapture' job
