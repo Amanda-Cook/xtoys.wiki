@@ -61,9 +61,11 @@ This is intended to be continually re-invoked by the javascript scoring function
 1. Activate the user's toy at the current intensity level (set during the scoring function in the javascript). Continue after the Pause Limit time has been reached.
 2. Stop the user's toy and reset the intensity to 0.
 
-### Main Job
+### Punish Job
+A single step job to apply a shock with a length and duration randomly chosen between the minimums and maximums specified, deactivate toys, and rest the intensity to 0.
 
 
 ## Future Enhancements
-* Add a clicker noise as an option instead of or in addition to a vocal reward
-* Update the SoundCapture and associated logic - Add more sample points and choose the median volume level in order to avoid capturing infrequent but loud noises like a cough or a physically dropped object
+* Add prompts that direct the user to be silent or to speak about a subject (first iteration will be ~15 topics)
+* Expand the list of topics to ~150
+* Add facial detection for pauses - direction for silence may include keeping one's mouth open
