@@ -51,34 +51,18 @@ Syllables are **approximated** by counting non-consecutive vowels. There are cou
 
 If the word spoken exceeds the complexity threshold set by the user, then the punishment job is invoked
 
-Otherwise (when the word is not complex) AND  the total number of words spoken exceeds 5* the current intensity * 
+Otherwise (when the word is not complex) AND the total number of words spoken exceeds 5* the current intensity * the progression scaling factor, increase the intensity by 5%.
+
+Then if the word was not complex, execute the Main (pleasure) job, restarting it. 
 
 ### Main Job
-Main control loop. **Each step can 'skip' to the 'Pleasure Init' step when the mantra is spoken**
+This is intended to be continually re-invoked by the javascript scoring function. So it's second step will only trigger when the user stops speaking.
 
-When volume based control is used, times and intensities are scaled to how loud the user spoke and the available range for variance. For example, if the punishment intensity level minimum is set to 50% and the maximum is 100% the range is 50%. If the user's captured volume was 80%, then the punishment intensity that will be used will instead be selected from 60%-100%. Time between punishments is treated in the same way.
+1. Activate the user's toy at the current intensity level (set during the scoring function in the javascript). Continue after the Pause Limit time has been reached.
+2. Stop the user's toy and reset the intensity to 0.
 
-The inverse is used for rewards. For example, if the pleasure intensity level minimum is set to 50% and the maximum is 100%, the range is 50%. If the user's captured volume was 80%, the the pleasure intensity that will be used would be selected from 50%-90%. The time to speak a mantra is treated in a similar way.
+### Main Job
 
-0. Start - Disable all toys, Calculate ranges used for voice control (Maximum less Minimum of the respective variable), Calculate time to speak mantra. Continue to the next step in .1 seconds
-1. Wait for mantra - No actions, Continue to next step after the time to speak the mantra expires
-2. Punish - Play the punishment text if applicable, and administer a shock based on variable ranges and calculations from step 1. Continue to next step based on chosen punishment length
-3. Punish Pause - Stop Shocks. Set state that vocal punishment was administered. Continue to **previous step** based on variable ranges and calculation for pause time
-4. Pleasure Init (Step is entered when mantra is spoken) - Stop punishment. 
-
-    Calculate user's voice level - From the buffer, the loudest sound level is compared to the quietest and loudest captured during the entire session. If the captured sound level **is** the quietest or the loudest, those variables are updated to reflect this. Then the current sound level is compared to the range seen throughout the session, the resulting percentage is the scaling factor used for rewards and punishments as described previously. For example, over the session, the user's captured volume level ranged between 20% and 100% and in this particular instance, they spoke at 60% and a scaling factor of 52% would be used. The calculation would be the equivalent of 1 - ((currentVolume - sessionMinimum) / (sessionMaximum - sessionMinimum)). In the case where the sessionMinimum and sessionMaximum are the same, then 100% is used.
-
-    Calculate whether a reward should be administered - Choose a value from 0% to 100%, and if that value is less than the current likelihood, then it should be given.
-
-    Calculate the reward intensity and duration
-
-5. Pleasure. Perform all of the below. Continue to START after the reward duration determined in the previous step.
-
-    If either the Enable Vocal Reward is enabled OR (Vocal Reward is set to intermittent AND the prior step determined a reward should be administered) then speak the Vocal Reward text
-
-    If either the Enable Pleasure Reward is enabled OR (Pleasure Reward is set to intermittent AND the prior step determined a reward should be administered) then activate the user's toy.
-
-    If Frequency Decrease is enabled AND either reward type is set to intermittent then decrease the frequency percent of the rewards. Decrease to a value no less than the RewardFrequencyFloor 
 
 ## Future Enhancements
 * Add a clicker noise as an option instead of or in addition to a vocal reward
