@@ -1,9 +1,3 @@
-Welcome to the xtoys wiki!
-
-Some notes on the projects I've built.
-
-***
-
 # Mantra - Punishments and Intermittent Rewards
 Originally inspired by [stapapap's Clicker Tease](https://xtoys.app/teases/-Mw5qWhq4RnMxJ4R3OHq)
 
