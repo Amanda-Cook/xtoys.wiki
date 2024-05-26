@@ -10,16 +10,19 @@ The intent is to train a conditioned response
 
 ## Design Details
 
-* Controlled by the 2 global triggers. The first checks for a button press, and the second is triggered on speech recognition. Each speaks a reward phrase, plays the clicker sound, and starts the Main (pleasure) job.
-* Start Actions: Stop all toys
+* Controlled by the 2 global triggers. The first checks for a button press, and the second is triggered on speech recognition. Each speaks a reward phrase, plays the clicker sound, and starts the Main (pleasure) job. If the Automatic Clicker is enabled, the AutoClick job executes the same activities.
+* Start Actions: Stop all toys, Begin AutoClick job
 * Stop Actions: Stop all toys
 
 ### Main Job
 1. Activates the user's toy at the intensity (defined in a variable). Continues after a variable defined duration
 2. Stops the user's toy
 
+### AutoClick Job
+1. If the Autoclick functionality is enabled, then after the {AutoClickerDelay} seconds play the clicker sound, activate the user's toy, and play the reward text as per the global trigger.
+2. Repeat the job 
+
 ## Future Enhancements
 * Likely any enhancements will be created as separate scripts
 * Add a progressive reward scheme, so that there's a chance for the toy activation to be skipped or for the reward phrase not to be spoken. Odds of each reward would change throughout the session
-* Create a no-action time-based option, so that rewards continue without user intervention
-* Add option for punishment association rather than a reward association
+* Add option for punishment association rather than a reward association`
