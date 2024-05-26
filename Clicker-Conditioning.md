@@ -19,8 +19,7 @@ The intent is to train a conditioned response
 2. Stops the user's toy
 
 ### AutoClick Job
-1. If the Autoclick functionality is enabled, then after the {AutoClickerDelay} seconds play the clicker sound, activate the user's toy, and play the reward text as per the global trigger
-2. Repeat the job 
+1. If the Autoclick functionality is enabled, then after the {AutoClickerDelay} seconds play the clicker sound, activate the user's toy, and start the RewardSpeech job as per the global trigger. Repeat this job.
 
 ### RewardSpeech Job
 1. If the isSpeaking flag is TRUE, then stop the job. Otherwise, set the flag to true, speak the ButtonRewardText and continue to the next step.
