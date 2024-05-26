@@ -10,8 +10,8 @@ The intent is to train a conditioned response
 
 ## Design Details
 
-* Controlled by the 2 global triggers. The first checks for a button press, and the second is triggered on speech recognition. Each speaks a reward phrase, plays the clicker sound, and starts the Main (pleasure) job. If the Automatic Clicker is enabled, the AutoClick job executes the same activities.
-* Start Actions: Stop all toys, Begin AutoClick job
+* Controlled by the 2 global triggers. The first checks for a button press, and the second is triggered on speech recognition. Each speaks a reward phrase (button press activates the RewardSpeech job), plays the clicker sound, and starts the Main (pleasure) job. If the Automatic Clicker is enabled, the AutoClick job executes the same activities.
+* Start Actions: Stop all toys, Begin AutoClick job, set isSpeaking flag to FALSE
 * Stop Actions: Stop all toys
 
 ### Main Job
@@ -19,8 +19,12 @@ The intent is to train a conditioned response
 2. Stops the user's toy
 
 ### AutoClick Job
-1. If the Autoclick functionality is enabled, then after the {AutoClickerDelay} seconds play the clicker sound, activate the user's toy, and play the reward text as per the global trigger.
+1. If the Autoclick functionality is enabled, then after the {AutoClickerDelay} seconds play the clicker sound, activate the user's toy, and play the reward text as per the global trigger
 2. Repeat the job 
+
+### RewardSpeech Job
+1. If the isSpeaking flag is TRUE, then stop the job. Otherwise, set the flag to true, speak the ButtonRewardText and continue to the next step.
+2. After rewardSpeechLength seconds, set the isSpeaking flag to FALSE and stop the job
 
 ## Future Enhancements
 * Likely any enhancements will be created as separate scripts
