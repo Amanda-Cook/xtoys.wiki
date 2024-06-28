@@ -1,4 +1,4 @@
-# Clicker Conditioning
+# Cruel Clicker Conditioning
 
 Push a button or wait to receive stimuli
 
