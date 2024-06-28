@@ -28,4 +28,4 @@ The intent is to train a conditioned response
 ## Future Enhancements
 * Likely any enhancements will be created as separate scripts
 * Add a progressive reward scheme, so that there's a chance for the toy activation to be skipped or for the reward phrase not to be spoken. Odds of each reward would change throughout the session
-* Add option for punishment association rather than a reward association`
+* ~~Add option for punishment association rather than a reward association~~ This is now implemented as [Cruel Clicker Conditioning](https://github.com/Amanda-Cook/xtoys/wiki/Cruel-Clicker-Conditioning)
